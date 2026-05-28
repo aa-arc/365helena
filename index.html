@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1d0f36">
+    <title>O Universo da Helena 🌌💜</title>
+    <style>
+        :root {
+            --bg-universo: #0e051f;
+            --roxo-noite: #1d0f36;
+            --lilac-fofo: #a88be6;
+            --lilac-suave: #d9cbff;
+            --lilac-nuvem: #f5f0ff;
+            --lilac-rabisco: #4a2b82;
+            --washi-tape: repeating-linear-gradient(45deg, #e3daff, #e3daff 8px, #c3b0fa 8px, #c3b0fa 16px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Comic Sans MS', 'Fredoka One', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-universo);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 20px);
+            background-size: 30px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .phone-frame {
+            width: 100vw;
+            height: 100vh;
+            max-width: 412px;
+            max-height: 892px;
+            background-color: var(--bg-universo);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CHUVA DE CORAÇÕES */
+        .chuva-flores-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 15; transition: opacity 0.8s ease-out; }
+        .item-caindo { position: absolute; top: -30px; user-select: none; animation: quedaLivre 7s linear infinite; }
+        @keyframes quedaLivre { 0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(950px) rotate(360deg) translateX(60px); opacity: 0; } }
+
+        .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; transition: all 0.5s ease-in-out; z-index: 10; }
+        .screen.hidden { opacity: 0; pointer-events: none; transform: scale(0.98); z-index: 1; display: none; }
+
+        /* BOAS VINDAS E SENHA */
+        #screen-welcome { background: linear-gradient(180deg, #1d0f36 0%, #0c0418 100%); justify-content: center; align-items: center; text-align: center; padding: 40px; }
+        .welcome-rabisco { width: 140px; height: 140px; margin-bottom: 20px; animation: balancoNuvem 4s ease-in-out infinite alternate; }
+        @keyframes balancoNuvem { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-15px) rotate(2deg); } }
+        .welcome-text { color: var(--lilac-nuvem); font-size: 1.1rem; font-weight: 500; margin-bottom: 40px; text-shadow: 0 2px 10px rgba(168, 139, 230, 0.5); }
+        .btn-entrar-fofo { background: linear-gradient(135deg, #a88be6, #ff82ab); color: white; border: none; padding: 15px 35px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 130, 171, 0.4); transition: transform 0.2s, box-shadow 0.2s; animation: pulsarBotaoMagico 2s infinite alternate; }
+        .btn-entrar-fofo:active { transform: scale(0.96); }
+        @keyframes pulsarBotaoMagico { 0% { box-shadow: 0 6px 15px rgba(255, 130, 171, 0.4); } 100% { box-shadow: 0 8px 25px rgba(168, 139, 230, 0.7); } }
+
+        #screen-lock-system { background: #120626; justify-content: center; align-items: center; display: none; z-index: 500; }
+        .pin-container-box { text-align: center; color: white; width: 100%; max-width: 280px; }
+        .pin-dots-display { display: flex; justify-content: center; gap: 15px; margin: 25px 0; }
+        .pin-dot { width: 14px; height: 14px; border: 2px solid var(--lilac-fofo); border-radius: 50%; transition: background 0.15s; }
+        .pin-dot.filled { background: var(--lilac-fofo); }
+        .keyboard-pin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .btn-key-pin { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+
+        /* CAPA */
+        #screen-cover { justify-content: center; align-items: center; padding: 25px; }
+        .album-capa-fofa { width: 100%; height: 85%; border-radius: 12px 32px 32px 12px; border-left: 18px solid #33155e; box-shadow: inset -6px 0 12px rgba(0,0,0,0.1), inset 4px 4px 12px rgba(255,255,255,0.7), 8px 8px 0px #fff, 9px 9px 0px #e0d4f5, 12px 12px 0px #fff, 13px 13px 0px #e0d4f5, 16px 16px 0px #fff, 17px 17px 0px #d5c4f5, 0 30px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; position: relative; cursor: pointer; background: linear-gradient(135deg, #ffcce0 0%, #e6d9ff 40%, #cce0ff 100%); overflow: hidden; }
+        .rabiscos-capa { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+        .moldura-titulo { background: rgba(255, 255, 255, 0.95); padding: 35px 20px; border-radius: 50%; box-shadow: 0 10px 30px rgba(58, 28, 107, 0.15); border: 5px double var(--lilac-fofo); text-align: center; z-index: 5; width: 95%; display: flex; justify-content: center; align-items: center; position: relative; }
+        .titulo-magico-svg { width: 100%; height: auto; max-height: 160px; filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1)); }
+
+        /* DIÁRIO INTERNO */
+        #screen-album { padding: 12px 32px 95px 12px; }
+        .album-pivot { width: 100%; height: 100%; perspective: 2500px; position: relative; transform-style: preserve-3d; }
+        .marcador-fitinha-interno { position: absolute; top: -10px; right: 5px; width: 22px; height: 110px; background: linear-gradient(to bottom, #ff7ba6, #ffb6c1); border-radius: 2px 2px 14px 14px; box-shadow: 2px 5px 12px rgba(0,0,0,0.25); z-index: 1; pointer-events: none; }
+        
+        .mesversario-tabs { position: absolute; top: 2%; right: -26px; display: flex; flex-direction: column; gap: 3px; z-index: 2; height: 96%; justify-content: space-evenly; }
+        .tab-mes { background: #e6d9ff; color: #4a2b82; font-size: 0.55rem; font-weight: bold; padding: 8px 3px; border-radius: 0 8px 8px 0; border: 1px solid #d9cbff; border-left: none; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); cursor: pointer; writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; }
+        .tab-mes.destaque { background: #ff82ab; color: white; border-color: #ff82ab; }
+        .tab-mes.inicio { background: #ffd1df; border-color: #ff82ab; color: #4a2b82; }
+
+        .page-3d { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; transform-origin: left center; z-index: 5; }
+
+        .virando-pagina { animation: viraFolhaMagica 0.7s cubic-bezier(0.4, 0.0, 0.2, 1) forwards; }
+        @keyframes viraFolhaMagica {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(-90deg) scale(1.02); filter: brightness(0.85); box-shadow: 20px 0 30px rgba(0,0,0,0.15); }
+            100% { transform: rotateY(0deg); filter: brightness(1); }
+        }
+
+        .page-face { position: absolute; width: 100%; height: 100%; background: linear-gradient(135deg, #ffd1df 0%, #e8dcff 100%); color: #31214c; border-radius: 4px 18px 18px 4px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: inset 20px 0 30px rgba(0,0,0,0.06), 3px 3px 0px #f5f0ff, 4px 4px 0px #d9cbff, 5px 5px 0px #f5f0ff, 6px 6px 0px #d9cbff, 0 15px 35px rgba(0,0,0,0.2); border-left: 10px solid rgba(0, 0, 0, 0.1); z-index: 10; }
+        .conteudo-miolo { display: flex; flex-direction: column; height: 100%; justify-content: space-between; transition: opacity 0.3s; z-index: 5; position: relative; }
+
+        .scrap-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; position: relative; }
+        .header-meta-left { display: flex; flex-direction: column; gap: 2px; align-items: center; background: rgba(255, 255, 255, 0.7); border: 2px dashed var(--lilac-fofo); padding: 4px 12px; border-radius: 14px; }
+        .tag-nuvem-dia { color: var(--lilac-rabisco); font-size: 0.85rem; font-weight: 800; }
+        .regua-crescimento-container { display: flex; gap: 6px; font-size: 0.7rem; font-weight: bold; color: var(--lilac-rabisco); background: rgba(255, 255, 255, 0.6); padding: 4px 6px; border-radius: 10px; border: 1px dashed rgba(74, 43, 130, 0.2); }
+        .input-regua-fofo { width: 35px; border: none; background: transparent; border-bottom: 1px dashed var(--lilac-fofo); font-size: 0.7rem; text-align: center; outline: none; }
+
+        .moldura-scrap-foto { width: 100%; height: 285px; background: rgba(255, 255, 255, 0.45); border-radius: 12px; position: relative; border: 6px solid white; box-shadow: 0 6px 20px rgba(0,0,0,0.07); overflow: hidden; display: flex; justify-content: space-between; align-items: center; padding: 6px; gap: 6px; }
+        .washi-tape-fofa { position: absolute; width: 65px; height: 18px; background: var(--washi-tape); top: -9px; left: 18px; transform: rotate(-10deg); z-index: 25; }
+        .media-slot-half { flex: 1; height: 100%; background: rgba(255, 255, 255, 0.6); border: 2px dashed rgba(168, 139, 230, 0.4); border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; }
+        .foto-render, .video-render { width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+        .aviso-vazio-text { font-size: 0.75rem; font-weight: bold; color: #856fb3; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+
+        .painel-controles-midia { position: absolute; top: 4px; right: 4px; z-index: 30; display: none; gap: 3px; background: rgba(255,255,255,0.7); padding: 3px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+        .btn-acao-midia { background: none; border: none; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s; padding: 0 2px; }
+        .btn-acao-midia:active { transform: scale(0.8); }
+
+        .textarea-quadrado-fofo { width: 100%; height: 82px; border: 1px dashed var(--lilac-fofo); border-radius: 10px; background: rgba(255, 255, 255, 0.65); padding: 8px; font-size: 0.85rem; outline: none; color: inherit; font-style: italic; resize: none; margin-top: 5px; }
+        .player-capsula-fofa { background: rgba(255, 255, 255, 0.8); border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 12px; margin-top: 5px; border: 1px dashed var(--lilac-fofo); }
+        .btn-microfone-fofo { width: 34px; height: 34px; border-radius: 50%; border: none; background: #614699; color: white; cursor: pointer; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; }
+        .btn-deletar-audio { background: transparent; border: none; width: 24px; height: 24px; cursor: pointer; display: none; }
+        .has-audio .btn-deletar-audio { display: block; }
+        .ondas-container { display: flex; gap: 3.5px; align-items: center; height: 16px; flex-grow: 1; }
+        .barra-onda { width: 3px; height: 35%; background: var(--lilac-fofo); border-radius: 1.5px; }
+        .recording .barra-onda { animation: pulsaOndaAudio 0.35s infinite alternate; }
+
+        /* --- DIA 0: O GRANDE DIA --- */
+        #conteudo-dia-zero { display: none; flex-direction: column; height: 100%; justify-content: flex-start; position: relative; z-index: 5; }
+        .titulo-dia-zero { text-align: center; font-size: 1.4rem; color: #4a2b82; font-weight: bold; margin-bottom: 5px; background: rgba(255,255,255,0.7); border-radius: 20px; padding: 5px; border: 2px dashed #ff82ab; }
+        .subtitulo-nascimento { text-align: center; font-size: 0.85rem; font-weight: bold; color: #856fb3; margin-bottom: 5px; }
+        
+        .grid-dia-zero { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; flex-grow: 1; padding-bottom: 5px; min-height: 0; }
+        .slot-zero { background: rgba(255,255,255,0.6); border: 2px dashed #ffb6c1; border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; position: relative; overflow: hidden; cursor: pointer; min-height: 0; }
+        .slot-zero-wide { grid-column: span 2; }
+        
+        /* --- CONTRACAPA ESPECIAL --- */
+        #conteudo-pagina-final { display: none; flex-direction: column; height: 100%; justify-content: flex-start; position: relative; z-index: 5; }
+        .titulo-final-meses { text-align: center; font-size: 1.3rem; color: #4a2b82; font-weight: bold; margin-bottom: 6px; background: rgba(255,255,255,0.7); border-radius: 20px; padding: 5px; border: 2px dashed #a88be6; }
+        .grid-12-meses { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; flex-grow: 1; padding-bottom: 5px; min-height: 0; height: 100%; }
+        .slot-mes-final { background: rgba(255,255,255,0.8); border: 2px dashed #d9cbff; border-radius: 8px; display: flex; justify-content: center; align-items: center; flex-direction: column; position: relative; overflow: hidden; cursor: pointer; min-height: 0; }
+        .lbl-mes-final { font-size: 0.7rem; font-weight: bold; color: #856fb3; position: absolute; bottom: 2px; text-shadow: 0 0 3px white; z-index: 3;}
+        .img-mes-render { width: 100%; height: 100%; object-fit: contain; z-index: 2; display: none; }
+
+        /* TIMELINE */
+        .timeline-container { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px 20px 35px 20px; background: linear-gradient(transparent, rgba(18,6,38,0.98) 45%); display: flex; flex-direction: column; gap: 12px; z-index: 100; }
+        .barra-slider-fofa { -webkit-appearance: none; width: 100%; height: 6px; background: rgba(255,255,255,0.18); border-radius: 4px; outline: none; }
+        .barra-slider-fofa::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--lilac-fofo); cursor: pointer; }
+        .btn-seta-redonda { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: white; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+        .lightbox-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.92); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .lightbox-content { max-width: 100%; max-height: 85%; object-fit: contain; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+
+        /* ================= O MOTOR DE PDF BLINDADO ================= */
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body, html { background: #fff !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+            
+            /* Remove a caixa do celular e expande para a página inteira */
+            .phone-frame { width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; box-shadow: none !important; background: none !important; overflow: visible !important; display: block !important; }
+            
+            /* Oculta as telas inativas completamente */
+            .screen.hidden { display: none !important; visibility: hidden !important; }
+            
+            /* A tela ativa se torna uma página de impressão cheia */
+            .screen:not(.hidden) { position: relative !important; display: flex !important; height: 100vh !important; width: 100% !important; margin: 0 !important; padding: 0 !important; justify-content: center; align-items: center; }
+            
+            /* Esconde botões UI da impressão */
+            .timeline-container, .mesversario-tabs, .btn-acao-midia, .btn-microfone-fofo, .btn-deletar-audio, .marcador-fitinha-interno, .chuva-flores-container { display: none !important; }
+            #screen-album { padding: 0 !important; }
+            
+            /* Expansão máxima da Capa para preencher A4 */
+            .album-capa-fofa { width: 100% !important; height: 100vh !important; border-radius: 0 !important; border-left: 20px solid #33155e !important; box-shadow: none !important; margin: 0 !important; }
+            
+            /* Expansão máxima das Páginas Internas */
+            .album-pivot, .page-3d, .page-face { position: relative !important; transform: none !important; width: 100% !important; height: 100vh !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            
+            /* Preenchimento e cor do fundo da página de papel */
+            .page-face { background: linear-gradient(135deg, #ffd1df 0%, #e8dcff 100%) !important; padding: 40px !important; }
+            
+            /* Ajustes finos do conteúdo interno para esticar melhor na folha */
+            #conteudo-pagina-real, #conteudo-dia-zero, #conteudo-pagina-final { height: 100% !important; display: flex !important; flex-direction: column !important; }
+            .moldura-scrap-foto { flex-grow: 1 !important; height: auto !important; min-height: 50vh !important; }
+            .textarea-quadrado-fofo { border: none !important; background: transparent !important; resize: none !important; }
+            .input-regua-fofo { border: none !important; background: transparent !important; }
+            .titulo-magico-svg { max-height: 250px !important; }
+            .rabiscos-capa { width: 100% !important; height: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame" id="aplicativo-principal">
+        <audio id="audio-efeito-pagina" src="audio1.mp3" preload="auto"></audio>
+        
+        <div class="chuva-flores-container" id="container-flores"></div>
+
+        <div id="screen-welcome" class="screen">
+            <svg class="welcome-rabisco" viewBox="0 0 100 60" fill="none">
+                <path d="M20 45 C15 45, 10 40, 12 32 C10 24, 18 15, 28 18 C35 10, 50 8, 58 16 C68 10, 82 16, 80 28 C86 32, 85 42, 78 45 Z" fill="#f5f0ff" fill-opacity="0.9" stroke="#d9cbff" stroke-width="2"/>
+                <path d="M30 30 Q35 34 40 30" stroke="#4a2b82" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M55 30 Q60 34 65 30" stroke="#4a2b82" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="28" cy="34" r="3.5" fill="#ff82ab" opacity="0.6"/>
+                <circle cx="67" cy="34" r="3.5" fill="#ff82ab" opacity="0.6"/>
+            </svg>
+            <p class="welcome-text">Shh... Helena está dormindo no seu próprio universo.</p>
+            <button class="btn-entrar-fofo" onclick="solicitarSenhaCelular()">✨ Abrir o Álbum</button>
+        </div>
+
+        <div id="screen-lock-system" class="screen hidden">
+            <div class="pin-container-box">
+                <span style="font-size:0.9rem; font-weight:bold;">🔒 Confirme a Senha</span>
+                <div class="pin-dots-display">
+                    <div class="pin-dot" id="dot-1"></div><div class="pin-dot" id="dot-2"></div><div class="pin-dot" id="dot-3"></div><div class="pin-dot" id="dot-4"></div>
+                </div>
+                <div class="keyboard-pin-grid">
+                    <button class="btn-key-pin" onclick="pressPinNum(1)">1</button><button class="btn-key-pin" onclick="pressPinNum(2)">2</button><button class="btn-key-pin" onclick="pressPinNum(3)">3</button>
+                    <button class="btn-key-pin" onclick="pressPinNum(4)">4</button><button class="btn-key-pin" onclick="pressPinNum(5)">5</button><button class="btn-key-pin" onclick="pressPinNum(6)">6</button>
+                    <button class="btn-key-pin" onclick="pressPinNum(7)">7</button><button class="btn-key-pin" onclick="pressPinNum(8)">8</button><button class="btn-key-pin" onclick="pressPinNum(9)">9</button>
+                    <button class="btn-key-pin" style="font-size:0.75rem; border:none; background:transparent;" onclick="limparPinDisplay()">Limpar</button><button class="btn-key-pin" onclick="pressPinNum(0)">0</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-cover" class="screen hidden">
+            <div class="album-capa-fofa" onclick="abrirFolhaComMusicaEAnimacao()">
+                
+                <svg class="rabiscos-capa" viewBox="0 0 350 600">
+                    <g transform="translate(40, 50) scale(0.8)">
+                        <path d="M25,0 L32,15 L48,17 L36,29 L39,45 L25,37 L11,45 L14,29 L2,17 L18,15 Z" fill="#ffd700" stroke="#ffc107" stroke-width="2" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(30, 360) scale(0.8) rotate(-15)">
+                        <path d="M24,42 C24,42 4,24 4,13 C4,5 13,2 24,11 C35,2 44,5 44,13 C44,24 24,42 24,42 Z" fill="#ff6b6b" stroke="#ff4757" stroke-width="2" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(230, 410) scale(0.9) rotate(5)">
+                        <circle cx="12" cy="12" r="10" fill="#d9cbff" stroke="#a88be6" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="5" fill="#f5f0ff"/>
+                        <circle cx="48" cy="12" r="10" fill="#d9cbff" stroke="#a88be6" stroke-width="2"/>
+                        <circle cx="48" cy="12" r="5" fill="#f5f0ff"/>
+                        <circle cx="30" cy="30" r="22" fill="#d9cbff" stroke="#a88be6" stroke-width="2"/>
+                        <circle cx="22" cy="26" r="2.5" fill="#4a2b82"/>
+                        <circle cx="38" cy="26" r="2.5" fill="#4a2b82"/>
+                        <circle cx="30" cy="36" r="8" fill="#f5f0ff" stroke="#a88be6" stroke-width="1.5"/>
+                        <path d="M27,33 L33,33 L30,36 Z" fill="#4a2b82"/>
+                        <path d="M30,36 L30,39 M26,39 Q30,42 30,39 Q30,42 34,39" fill="none" stroke="#4a2b82" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(200, 50) scale(1.4)">
+                        <path d="M0,40 A40,40 0 0,1 80,40" fill="none" stroke="#ff82ab" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M10,40 A30,30 0 0,1 70,40" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M20,40 A20,20 0 0,1 60,40" fill="none" stroke="#87cefa" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M30,40 A10,10 0 0,1 50,40" fill="none" stroke="#a88be6" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(60, 480) scale(0.9) rotate(-20)">
+                        <circle cx="30" cy="15" r="12" fill="none" stroke="#87cefa" stroke-width="4"/>
+                        <path d="M10,25 Q30,35 50,25" fill="none" stroke="#ff82ab" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M22,30 L22,45 C22,55 38,55 38,45 L38,30 Z" fill="#f5f0ff" stroke="#d9cbff" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(250, 220) scale(0.8) rotate(15)">
+                        <path d="M25,25 L5,5 C-5,15 -5,35 5,45 Z" fill="#ffb6c1" stroke="#ff82ab" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M25,25 L45,5 C55,15 55,35 45,45 Z" fill="#ffb6c1" stroke="#ff82ab" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="25" cy="25" r="8" fill="#ff82ab"/>
+                        <path d="M20,30 L10,55 M30,30 L40,55" fill="none" stroke="#ffb6c1" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                </svg>
+
+                <div class="moldura-titulo" onclick="event.stopPropagation();">
+                    <svg class="titulo-magico-svg" viewBox="0 0 280 140">
+                        <text x="140" y="55" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-weight="bold" font-size="28" fill="#4a2b82">O Universo</text>
+                        <text x="140" y="100" text-anchor="middle" font-family="'Fredoka One', 'Comic Sans MS', cursive" font-weight="900" font-size="34" fill="#ff7ba6">DA Helena</text>
+                        <text x="140" y="125" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-weight="bold" font-size="12" fill="#7552a3" style="cursor:pointer;" ondblclick="gerarPDFSecreto()">Memórias do Primeiro Ano</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-album" class="screen hidden">
+            <div class="album-pivot">
+                
+                <div class="mesversario-tabs">
+                    <div class="tab-mes inicio" onclick="saltarParaQualquerDia(0)" title="O Nascimento">✨</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(30)">1M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(60)">2M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(90)">3M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(120)">4M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(150)">5M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(180)">6M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(210)">7M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(240)">8M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(270)">9M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(300)">10M</div>
+                    <div class="tab-mes" onclick="saltarParaQualquerDia(330)">11M</div>
+                    <div class="tab-mes destaque" onclick="saltarParaQualquerDia(366)">1A</div>
+                </div>
+
+                <div class="page-3d" id="pagina-animada">
+                    <div class="page-face">
+                        <div class="marcador-fitinha-interno"></div>
+                        
+                        <div id="conteudo-dia-zero">
+                            <div class="titulo-dia-zero">O Grande Dia ✨</div>
+                            <div class="subtitulo-nascimento">27 de Maio de 2026, às 01:50</div>
+                            <div class="regua-crescimento-container" style="justify-content: center; margin-bottom: 8px;">
+                                <span>⚖️ <input type="text" id="regua-peso-zero" class="input-regua-fofo" value="2,725" onchange="gravarDadosEspeciais()"> kg</span>
+                                <span>📏 <input type="text" id="regua-altura-zero" class="input-regua-fofo" placeholder="---" onchange="gravarDadosEspeciais()"> cm</span>
+                            </div>
+                            <div class="grid-dia-zero">
+                                <div class="slot-zero slot-zero-wide" onclick="cliqueMidiaEspecial('primeiraFoto')">
+                                    <img id="render-zero-primeiraFoto" class="img-mes-render">
+                                    <span class="lbl-mes-final" id="lbl-zero-primeiraFoto">📸 Primeira Foto</span>
+                                    <input type="file" id="input-zero-primeiraFoto" accept="image/*" style="display:none;" onchange="processarMidiaEspecial('primeiraFoto', this)">
+                                    <div class="painel-controles-midia" id="controles-zero-primeiraFoto">
+                                        <button class="btn-acao-midia" onclick="acionarTrocaEspecial('primeiraFoto', event)">🔄</button>
+                                        <button class="btn-acao-midia" onclick="acionarExclusaoEspecial('primeiraFoto', event)">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="slot-zero" onclick="cliqueMidiaEspecial('pulseira')">
+                                    <img id="render-zero-pulseira" class="img-mes-render">
+                                    <span class="lbl-mes-final" id="lbl-zero-pulseira">🎀 Pulseirinha</span>
+                                    <input type="file" id="input-zero-pulseira" accept="image/*" style="display:none;" onchange="processarMidiaEspecial('pulseira', this)">
+                                    <div class="painel-controles-midia" id="controles-zero-pulseira">
+                                        <button class="btn-acao-midia" onclick="acionarTrocaEspecial('pulseira', event)">🔄</button>
+                                        <button class="btn-acao-midia" onclick="acionarExclusaoEspecial('pulseira', event)">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="slot-zero" onclick="cliqueMidiaEspecial('pezinho')">
+                                    <img id="render-zero-pezinho" class="img-mes-render">
+                                    <span class="lbl-mes-final" id="lbl-zero-pezinho">👣 Pezinho</span>
+                                    <input type="file" id="input-zero-pezinho" accept="image/*" style="display:none;" onchange="processarMidiaEspecial('pezinho', this)">
+                                    <div class="painel-controles-midia" id="controles-zero-pezinho">
+                                        <button class="btn-acao-midia" onclick="acionarTrocaEspecial('pezinho', event)">🔄</button>
+                                        <button class="btn-acao-midia" onclick="acionarExclusaoEspecial('pezinho', event)">🗑️</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 10px; margin-top: 5px;">
+                                <span style="font-size: 0.75rem; font-weight: bold; color: #523c75;">O primeiro encontro:</span>
+                                <textarea id="anotacao-texto-dia-zero" class="textarea-quadrado-fofo" style="height: 60px;" placeholder="Como foi o momento em que viram o rostinho dela?" onchange="gravarDadosEspeciais()"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="conteudo-miolo" id="conteudo-pagina-real">
+                            <div class="scrap-header">
+                                <div class="header-meta-left">
+                                    <div class="tag-nuvem-dia" id="txt-view-dia">Dia 1 de 365</div>
+                                    <span id="txt-view-data" style="font-size: 0.7rem; font-weight: bold; color: #7f66a8;">27/05/2026</span>
+                                </div>
+                                <div class="regua-crescimento-container">
+                                    <span>⚖️ <input type="text" id="regua-peso" class="input-regua-fofo" placeholder="---" onchange="gravarReguaNoBanco()"> kg</span>
+                                    <span>📏 <input type="text" id="regua-altura" class="input-regua-fofo" placeholder="---" onchange="gravarReguaNoBanco()"> cm</span>
+                                </div>
+                            </div>
+                            <div class="moldura-scrap-foto">
+                                <div class="washi-tape-fofa"></div>
+                                <div class="media-slot-half" onclick="lidarToqueMidia('foto')">
+                                    <img id="img-slot-foto" src="" class="foto-render" style="display:none;">
+                                    <div id="aviso-foto-vazia" class="aviso-vazio-text">📸 <span>Anexar Foto</span></div>
+                                    <div class="painel-controles-midia" id="controles-foto">
+                                        <button class="btn-acao-midia" onclick="acionarTrocaMídia('foto', event)">🔄</button>
+                                        <button class="btn-acao-midia" onclick="acionarExclusãoMidia('foto', event)">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-slot-half" onclick="lidarToqueMidia('video')">
+                                    <video id="video-slot-render" class="video-render" style="display:none;" muted playsinline></video>
+                                    <div id="aviso-video-vazio" class="aviso-vazio-text">🎥 <span>Anexar Vídeo</span></div>
+                                    <div class="painel-controles-midia" id="controles-video">
+                                        <button class="btn-acao-midia" onclick="acionarTrocaMídia('video', event)">🔄</button>
+                                        <button class="btn-acao-midia" onclick="acionarExclusãoMidia('video', event)">🗑️</button>
+                                    </div>
+                                </div>
+                                <input type="file" id="input-escondido-foto" accept="image/*" style="display:none;" onchange="processarFotoInserida(this)">
+                                <input type="file" id="input-escondido-video" accept="video/*" style="display:none;" onchange="processarVideoInserido(this)">
+                            </div>
+                            <div style="background: rgba(255,255,255,0.75); border-radius: 12px; padding: 12px;">
+                                <span style="font-size: 0.75rem; font-weight: bold; color: #523c75;">✨ Notas sobre a Helena:</span>
+                                <textarea id="anotacao-texto-bebe" class="textarea-quadrado-fofo" placeholder="Escreva aqui as memórias de hoje..." onchange="gravarTextoNoBanco()"></textarea>
+                                <div class="player-capsula-fofa" id="container-audio-bebe">
+                                    <button class="btn-microfone-fofo" id="action-mic-bebe" onclick="gerenciarCapturaAudio('bebe')">🎙️</button>
+                                    <div class="ondas-container" id="wave-visual-bebe"><div class="barra-onda"></div><div class="barra-onda"></div><div class="barra-onda"></div></div>
+                                    <span id="cronometro-bebe" style="font-size: 0.7rem; font-weight: bold; color: #523c75;">0:00</span>
+                                    <button class="btn-deletar-audio" onclick="removerAudioGravado('bebe')">🗑️</button>
+                                </div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.5); border-radius: 12px; padding: 12px;">
+                                <span style="font-size: 0.75rem; font-weight: bold; color: #261147;">🌙 Sentimentos da Natiele (Voz):</span>
+                                <div class="player-capsula-fofa" style="background:#fff;" id="container-audio-mae">
+                                    <button class="btn-microfone-fofo" style="background: #261147;" id="action-mic-mae" onclick="gerenciarCapturaAudio('mae')">🤰</button>
+                                    <div class="ondas-container" id="wave-visual-mae"><div class="barra-onda"></div><div class="barra-onda"></div><div class="barra-onda"></div></div>
+                                    <span id="cronometro-mae" style="font-size: 0.7rem; font-weight: bold; color: #261147;">0:00</span>
+                                    <button class="btn-deletar-audio" onclick="removerAudioGravado('mae')">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="conteudo-pagina-final">
+                            <div class="titulo-final-meses">Meus 12 Meses 🎈</div>
+                            <div class="grid-12-meses">
+                                <script>
+                                    for(let i=1; i<=12; i++) {
+                                        document.write(`
+                                            <div class="slot-mes-final" onclick="cliqueMuralFinal(${i})">
+                                                <img id="render-mural-${i}" class="img-mes-render">
+                                                <span class="lbl-mes-final" id="lbl-mural-${i}">${i}º Mês</span>
+                                                <input type="file" id="input-mural-${i}" accept="image/*" style="display:none;" onchange="processarFotoMural(${i}, this)">
+                                                <div class="painel-controles-midia" id="controles-mural-${i}">
+                                                    <button class="btn-acao-midia" onclick="acionarTrocaMural(${i}, event)">🔄</button>
+                                                    <button class="btn-acao-midia" onclick="acionarExclusaoMural(${i}, event)">🗑️</button>
+                                                </div>
+                                            </div>
+                                        `);
+                                    }
+                                </script>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-container">
+                <input type="range" id="timeline-slider-geral" class="barra-slider-fofa" min="0" max="366" value="1" oninput="saltarParaQualquerDia(this.value)">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <button class="btn-seta-redonda" onclick="folhearPasso(-1)">◀</button>
+                    <span id="txt-indicador-rodapie" style="color:white; font-size:0.8rem; font-weight:bold;">PÁGINA 1 / 365</span>
+                    <button class="btn-seta-redonda" onclick="folhearPasso(1)">▶</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox-overlay" id="lightbox-panel-view" onclick="fecharLightboxAmpliada()">
+            <img id="lightbox-img" class="lightbox-content" style="display:none;">
+            <video id="lightbox-vid" class="lightbox-content" controls style="display:none;"></video>
+        </div>
+    </div>
+
+    <script>
+        function criarChuvaDeFlores() { const c = document.getElementById('container-flores'); for (let i=0; i<20; i++) { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "item-caindo"); s.setAttribute("viewBox", "0 0 24 24"); const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", "M 12 21.35 l -1.45 -1.32 C 5.4 15.36 2 12.28 2 8.5 C 2 5.42 4.42 3 7.5 3 c 1.74 0 3.41 0.81 4.5 2.09 C 13.09 3.81 14.76 3 16.5 3 C 19.58 3 22 5.42 22 8.5 c 0 3.78 -3.4 6.86 -8.55 11.54 L 12 21.35 Z"); s.setAttribute("fill", i%2===0 ? "#ff82ab" : "#d9cbff"); s.setAttribute("opacity", Math.random()*0.5+0.3); s.appendChild(p); s.style.left = Math.random()*100+'%'; s.style.animationDelay = Math.random()*6+'s'; s.style.width = (Math.random()*10+10)+'px'; c.appendChild(s); } } criarChuvaDeFlores();
+
+        let pinDigitado = ""; const SENHA_REAL_SISTEMA = "2612";
+        function solicitarSenhaCelular() { document.getElementById('screen-welcome').classList.add('hidden'); document.getElementById('screen-lock-system').classList.remove('hidden'); document.getElementById('screen-lock-system').style.display = "flex"; }
+        function pressPinNum(num) { if (pinDigitado.length < 4) { pinDigitado += num; document.getElementById(`dot-${pinDigitado.length}`).classList.add('filled'); if (pinDigitado.length === 4) { if (pinDigitado === SENHA_REAL_SISTEMA) { setTimeout(() => { document.getElementById('screen-lock-system').classList.add('hidden'); document.getElementById('screen-lock-system').style.display = "none"; document.getElementById('screen-cover').classList.remove('hidden'); }, 200); } else { alert("Senha incorreta!"); limparPinDisplay(); } } } }
+        function limparPinDisplay() { pinDigitado = ""; for (let i=1; i<=4; i++) document.getElementById(`dot-${i}`).classList.remove('filled'); }
+
+        let bancoDados; let diaAtual = 1; let gravadorMidia; let blocosAudio = []; let tipoGravacaoAtiva = null; let linksDeAudioLocais = { bebe: null, mae: null };
+        const solicitacaoDb = indexedDB.open("UniversoHelenaDiarioDB", 1);
+        solicitacaoDb.onupgradeneeded = (e) => { bancoDados = e.target.result; if (!bancoDados.objectStoreNames.contains("paginas")) bancoDados.createObjectStore("paginas", { keyPath: "dia" }); };
+        solicitacaoDb.onsuccess = (e) => { bancoDados = e.target.result; };
+
+        function dispararAudioDePapel() {
+            let som = document.getElementById('audio-efeito-pagina');
+            if(som) { som.currentTime = 0; som.play().catch(e => console.log('Audio de página pendente.')); }
+        }
+
+        function abrirFolhaComMusicaEAnimacao() {
+            document.getElementById('screen-cover').classList.add('hidden'); document.getElementById('screen-album').classList.remove('hidden');
+            const coracoes = document.getElementById('container-flores'); coracoes.style.opacity = '0'; setTimeout(() => coracoes.style.display = 'none', 800);
+            dispararAudioDePapel();
+            const diaSalvo = parseInt(localStorage.getItem('ultimoDiaHelena')) || 0; 
+            saltarParaQualquerDia(diaSalvo, false);
+        }
+
+        function saltarParaQualquerDia(dia, tocarSom = true) { 
+            if(tocarSom) dispararAudioDePapel();
+            pararAudiosEVideo(); diaAtual = parseInt(dia); localStorage.setItem('ultimoDiaHelena', diaAtual); document.getElementById('timeline-slider-geral').value = diaAtual; puxarDadosDiaDoBanco(diaAtual); 
+        }
+
+        function folhearPasso(direcao) {
+            if (diaAtual === 0 && direcao === -1) { document.getElementById('screen-album').classList.add('hidden'); document.getElementById('screen-cover').classList.remove('hidden'); return; }
+            let destino = diaAtual + direcao;
+            if (destino >= 0 && destino <= 366) { 
+                dispararAudioDePapel();
+                let pagina = document.getElementById('pagina-animada'); 
+                pagina.classList.remove('virando-pagina');
+                void pagina.offsetWidth; 
+                pagina.classList.add('virando-pagina'); 
+                setTimeout(() => { saltarParaQualquerDia(destino, false); }, 350); 
+                setTimeout(() => { pagina.classList.remove('virando-pagina'); }, 750);
+            }
+        }
+
+        let midiasEspeciaisMemoria = { primeiraFoto: null, pulseira: null, pezinho: null };
+        function cliqueMidiaEspecial(tipo) { if (midiasEspeciaisMemoria[tipo]) { document.getElementById('lightbox-img').src = midiasEspeciaisMemoria[tipo]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById(`input-zero-${tipo}`).click(); } }
+        function acionarExclusaoEspecial(tipo, event) { event.stopPropagation(); if (confirm("Remover esta recordação?")) { midiasEspeciaisMemoria[tipo] = null; document.getElementById(`render-zero-${tipo}`).style.display = "none"; document.getElementById(`lbl-zero-${tipo}`).style.display = "block"; document.getElementById(`controles-zero-${tipo}`).style.display = "none"; atualizarRegistroNoBanco(0, { [tipo]: null }); } }
+        function acionarTrocaEspecial(tipo, event) { event.stopPropagation(); document.getElementById(`input-zero-${tipo}`).click(); }
+        function processarMidiaEspecial(tipo, elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { const base64 = e.target.result; document.getElementById(`render-zero-${tipo}`).src = base64; document.getElementById(`render-zero-${tipo}`).style.display = "block"; document.getElementById(`lbl-zero-${tipo}`).style.display = "none"; document.getElementById(`controles-zero-${tipo}`).style.display = "flex"; midiasEspeciaisMemoria[tipo] = base64; atualizarRegistroNoBanco(0, { [tipo]: base64 }); }; l.readAsDataURL(a); }
+        function gravarDadosEspeciais() { atualizarRegistroNoBanco(0, { pesoZero: document.getElementById('regua-peso-zero').value, alturaZero: document.getElementById('regua-altura-zero').value, texto: document.getElementById('anotacao-texto-dia-zero').value }); }
+
+        let caminhoFotoExpandida = ""; let caminhoVideoExpandido = "";
+        function lidarToqueMidia(tipo) { if (tipo === 'foto') { if (caminhoFotoExpandida) { document.getElementById('lightbox-img').src = caminhoFotoExpandida; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById('input-escondido-foto').click(); } } else { if (caminhoVideoExpandido) { document.getElementById('lightbox-vid').src = caminhoVideoExpandido; document.getElementById('lightbox-vid').style.display = "block"; document.getElementById('lightbox-img').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById('input-escondido-video').click(); } } }
+        function fecharLightboxAmpliada() { document.getElementById('lightbox-panel-view').style.display = "none"; document.getElementById('lightbox-vid').pause(); }
+        function acionarExclusãoMidia(tipo, event) { event.stopPropagation(); if (confirm(`Remover este ${tipo}?`)) { if (tipo === 'foto') { caminhoFotoExpandida = ""; document.getElementById('img-slot-foto').style.display = "none"; document.getElementById('aviso-foto-vazia').style.display = "flex"; document.getElementById('controles-foto').style.display = "none"; atualizarRegistroNoBanco(diaAtual, { foto: null }); } if (tipo === 'video') { caminhoVideoExpandido = ""; document.getElementById('video-slot-render').style.display = "none"; document.getElementById('aviso-video-vazio').style.display = "flex"; document.getElementById('controles-video').style.display = "none"; atualizarRegistroNoBanco(diaAtual, { video: null }); } } }
+        function acionarTrocaMídia(tipo, event) { event.stopPropagation(); if (tipo === 'foto') document.getElementById('input-escondido-foto').click(); if (tipo === 'video') document.getElementById('input-escondido-video').click(); }
+        function processarFotoInserida(elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { caminhoFotoExpandida = e.target.result; document.getElementById('img-slot-foto').src = e.target.result; document.getElementById('img-slot-foto').style.display = "block"; document.getElementById('aviso-foto-vazia').style.display = "none"; document.getElementById('controles-foto').style.display = "flex"; atualizarRegistroNoBanco(diaAtual, { foto: e.target.result }); }; l.readAsDataURL(a); }
+        function processarVideoInserido(elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { caminhoVideoExpandido = e.target.result; document.getElementById('video-slot-render').src = e.target.result; document.getElementById('video-slot-render').style.display = "block"; document.getElementById('aviso-video-vazio').style.display = "none"; document.getElementById('controles-video').style.display = "flex"; atualizarRegistroNoBanco(diaAtual, { video: e.target.result }); }; l.readAsDataURL(a); }
+        function gravarReguaNoBanco() { atualizarRegistroNoBanco(diaAtual, { peso: document.getElementById('regua-peso').value, altura: document.getElementById('regua-altura').value }); }
+        function gravarTextoNoBanco() { atualizarRegistroNoBanco(diaAtual, { texto: document.getElementById('anotacao-texto-bebe').value }); }
+
+        async function gerenciarCapturaAudio(categoria) { if (linksDeAudioLocais[categoria] && tipoGravacaoAtiva === null) { const player = linksDeAudioLocais[categoria]; if (!player.paused) { player.pause(); document.getElementById(`action-mic-${categoria}`).innerText = "▶"; } else { pararAudiosEVideo(); player.play(); document.getElementById(`action-mic-${categoria}`).innerText = "⏸"; } return; } if (tipoGravacaoAtiva === null) { try { const fluxo = await navigator.mediaDevices.getUserMedia({ audio: true }); gravadorMidia = new MediaRecorder(fluxo); blocosAudio = []; tipoGravacaoAtiva = categoria; gravadorMidia.ondataavailable = e => { if (e.data.size > 0) blocosAudio.push(e.data); }; gravadorMidia.onstop = () => { const blob = new Blob(blocosAudio, { type: 'audio/mp3' }); atualizarRegistroNoBanco(diaAtual, { [categoria === 'bebe' ? 'audioBebe' : 'audioMae']: blob }, () => { puxarDadosDiaDoBanco(diaAtual); }); tipoGravacaoAtiva = null; document.getElementById(`container-audio-${categoria}`).classList.remove('recording'); }; gravadorMidia.start(); document.getElementById(`container-audio-${categoria}`).classList.add('recording'); document.getElementById(`action-mic-${categoria}`).innerText = "⏹"; } catch (e) { alert("Permissão negada."); } } else if (tipoGravacaoAtiva === categoria) { gravadorMidia.stop(); gravadorMidia.stream.getTracks().forEach(t => t.stop()); } }
+        function removerAudioGravado(cat) { if (confirm("Excluir áudio?")) { pararAudiosEVideo(); const c = cat === 'bebe' ? 'audioBebe' : 'audioMae'; atualizarRegistroNoBanco(diaAtual, { [c]: null }, () => { puxarDadosDiaDoBanco(diaAtual); }); } }
+        function pararAudiosEVideo() { ['bebe', 'mae'].forEach(cat => { if (linksDeAudioLocais[cat]) { linksDeAudioLocais[cat].pause(); linksDeAudioLocais[cat].currentTime = 0; document.getElementById(`action-mic-${cat}`).innerText = "▶"; } }); document.getElementById('video-slot-render').pause(); }
+
+        let fotosMuralMemoria = {};
+        function cliqueMuralFinal(mesIndex) { if (fotosMuralMemoria[mesIndex]) { document.getElementById('lightbox-img').src = fotosMuralMemoria[mesIndex]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById(`input-mural-${mesIndex}`).click(); } }
+        function acionarExclusaoMural(mesIndex, event) { event.stopPropagation(); if (confirm(`Remover a foto do ${mesIndex}º mês?`)) { fotosMuralMemoria[mesIndex] = null; document.getElementById(`render-mural-${mesIndex}`).style.display = "none"; document.getElementById(`lbl-mural-${mesIndex}`).style.display = "block"; document.getElementById(`controles-mural-${mesIndex}`).style.display = "none"; atualizarRegistroNoBanco(366, { [`mural_${mesIndex}`]: null }); } }
+        function acionarTrocaMural(mesIndex, event) { event.stopPropagation(); document.getElementById(`input-mural-${mesIndex}`).click(); }
+        function processarFotoMural(mesIndex, elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { const base64 = e.target.result; document.getElementById(`render-mural-${mesIndex}`).src = base64; document.getElementById(`render-mural-${mesIndex}`).style.display = "block"; document.getElementById(`lbl-mural-${mesIndex}`).style.display = "none"; document.getElementById(`controles-mural-${mesIndex}`).style.display = "flex"; fotosMuralMemoria[mesIndex] = base64; atualizarRegistroNoBanco(366, { [`mural_${mesIndex}`]: base64 }); }; l.readAsDataURL(a); }
+
+        function puxarDadosDiaDoBanco(dia) {
+            if (dia === 0) {
+                document.getElementById('conteudo-dia-zero').style.display = "flex"; document.getElementById('conteudo-pagina-real').style.display = "none"; document.getElementById('conteudo-pagina-final').style.display = "none";
+                document.getElementById('txt-indicador-rodapie').innerText = `O NASCIMENTO`;
+                ['primeiraFoto', 'pulseira', 'pezinho'].forEach(t => { document.getElementById(`render-zero-${t}`).style.display = "none"; document.getElementById(`lbl-zero-${t}`).style.display = "block"; document.getElementById(`controles-zero-${t}`).style.display = "none"; });
+                document.getElementById('anotacao-texto-dia-zero').value = ""; document.getElementById('regua-peso-zero').value = "2,725"; document.getElementById('regua-altura-zero').value = ""; midiasEspeciaisMemoria = {};
+                if (bancoDados) { bancoDados.transaction("paginas", "readonly").objectStore("paginas").get(0).onsuccess = (e) => { const r = e.target.result; if (r) { if (r.texto) document.getElementById('anotacao-texto-dia-zero').value = r.texto; if (r.pesoZero) document.getElementById('regua-peso-zero').value = r.pesoZero; if (r.alturaZero) document.getElementById('regua-altura-zero').value = r.alturaZero; ['primeiraFoto', 'pulseira', 'pezinho'].forEach(t => { if (r[t]) { midiasEspeciaisMemoria[t] = r[t]; document.getElementById(`render-zero-${t}`).src = r[t]; document.getElementById(`render-zero-${t}`).style.display = "block"; document.getElementById(`lbl-zero-${t}`).style.display = "none"; document.getElementById(`controles-zero-${t}`).style.display = "flex"; } }); } }; }
+                return;
+            }
+
+            if (dia === 366) {
+                document.getElementById('conteudo-pagina-real').style.display = "none"; document.getElementById('conteudo-dia-zero').style.display = "none"; document.getElementById('conteudo-pagina-final').style.display = "flex";
+                document.getElementById('txt-indicador-rodapie').innerText = `CONTRACAPA / MURAL`;
+                for(let i=1; i<=12; i++) { document.getElementById(`render-mural-${i}`).style.display = "none"; document.getElementById(`lbl-mural-${i}`).style.display = "block"; document.getElementById(`controles-mural-${i}`).style.display = "none"; }
+                fotosMuralMemoria = {};
+                if (bancoDados) { bancoDados.transaction("paginas", "readonly").objectStore("paginas").get(366).onsuccess = (e) => { const r = e.target.result; if (r) { for(let i=1; i<=12; i++) { if (r[`mural_${i}`]) { fotosMuralMemoria[i] = r[`mural_${i}`]; document.getElementById(`render-mural-${i}`).src = r[`mural_${i}`]; document.getElementById(`render-mural-${i}`).style.display = "block"; document.getElementById(`lbl-mural-${i}`).style.display = "none"; document.getElementById(`controles-mural-${i}`).style.display = "flex"; } } } }; }
+                return;
+            }
+
+            document.getElementById('conteudo-pagina-real').style.display = "flex"; document.getElementById('conteudo-pagina-final').style.display = "none"; document.getElementById('conteudo-dia-zero').style.display = "none";
+            document.getElementById('txt-view-dia').innerText = `Dia ${dia} de 365`; document.getElementById('txt-indicador-rodapie').innerText = `PÁGINA ${dia} / 365`;
+            caminhoFotoExpandida = ""; caminhoVideoExpandido = ""; document.getElementById('img-slot-foto').style.display = "none"; document.getElementById('aviso-foto-vazia').style.display = "flex"; document.getElementById('controles-foto').style.display = "none"; document.getElementById('video-slot-render').style.display = "none"; document.getElementById('aviso-video-vazio').style.display = "flex"; document.getElementById('controles-video').style.display = "none"; document.getElementById('anotacao-texto-bebe').value = ""; document.getElementById('regua-peso').value = ""; document.getElementById('regua-altura').value = ""; document.getElementById('action-mic-bebe').innerText = "🎙️"; document.getElementById('container-audio-bebe').classList.remove('has-audio'); document.getElementById('action-mic-mae').innerText = "🤰"; document.getElementById('container-audio-mae').classList.remove('has-audio'); linksDeAudioLocais.bebe = null; linksDeAudioLocais.mae = null;
+            let data = new Date(2026, 4, 27); data.setDate(data.getDate() + (dia - 1)); document.getElementById('txt-view-data').innerText = data.toLocaleDateString('pt-BR');
+
+            if (!bancoDados) return;
+            bancoDados.transaction("paginas", "readonly").objectStore("paginas").get(dia).onsuccess = (e) => { const r = e.target.result; if (r) { if (r.texto) document.getElementById('anotacao-texto-bebe').value = r.texto; if (r.peso) document.getElementById('regua-peso').value = r.peso; if (r.altura) document.getElementById('regua-altura').value = r.altura; if (r.foto) { caminhoFotoExpandida = r.foto; document.getElementById('img-slot-foto').src = r.foto; document.getElementById('img-slot-foto').style.display = "block"; document.getElementById('aviso-foto-vazia').style.display = "none"; document.getElementById('controles-foto').style.display = "flex"; } if (r.video) { caminhoVideoExpandido = r.video; document.getElementById('video-slot-render').src = r.video; document.getElementById('video-slot-render').style.display = "block"; document.getElementById('aviso-video-vazio').style.display = "none"; document.getElementById('controles-video').style.display = "flex"; } if (r.audioBebe) { document.getElementById('action-mic-bebe').innerText = "▶"; document.getElementById('container-audio-bebe').classList.add('has-audio'); vincularAudioReal('bebe', r.audioBebe); } if (r.audioMae) { document.getElementById('action-mic-mae').innerText = "▶"; document.getElementById('container-audio-mae').classList.add('has-audio'); vincularAudioReal('mae', r.audioMae); } } };
+        }
+
+        function vincularAudioReal(cat, blob) { const url = URL.createObjectURL(blob); const obj = new Audio(url); obj.onended = () => { document.getElementById(`action-mic-${cat}`).innerText = "▶"; }; linksDeAudioLocais[cat] = obj; }
+        function atualizarRegistroNoBanco(dia, payload, callback) { if (!bancoDados) return; const store = bancoDados.transaction("paginas", "readwrite").objectStore("paginas"); store.get(dia).onsuccess = (e) => { let d = e.target.result || { dia: dia }; Object.assign(d, payload); store.put(d).onsuccess = () => { if(callback) callback(); }; }; }
+
+        function gerarPDFSecreto() { window.print(); }
+    </script>
+</body>
+</html>
