@@ -104,6 +104,30 @@
         .page-face { position: absolute; width: 100%; height: 100%; background: linear-gradient(135deg, #ffd1df 0%, #e8dcff 100%); color: #31214c; border-radius: 4px 18px 18px 4px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: inset 20px 0 30px rgba(0,0,0,0.06), 3px 3px 0px #f5f0ff, 4px 4px 0px #d9cbff, 5px 5px 0px #f5f0ff, 6px 6px 0px #d9cbff, 0 15px 35px rgba(0,0,0,0.2); border-left: 10px solid rgba(0, 0, 0, 0.1); z-index: 10; }
         .conteudo-miolo { display: flex; flex-direction: column; height: 100%; justify-content: space-between; transition: opacity 0.3s; z-index: 5; position: relative; }
 
+        /* ===== SETINHAS SUTIS NAS FOLHAS ===== */
+        .btn-seta-pagina {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.35);
+            border: none;
+            color: rgba(74, 43, 130, 0.6);
+            width: 25px;
+            height: 50px;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            z-index: 40;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(2px);
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-seta-pagina:active { background: rgba(255, 255, 255, 0.8); color: #4a2b82; }
+        .btn-seta-pagina.esquerda { left: 12px; }
+        .btn-seta-pagina.direita { right: 35px; } /* Recuado para não encostar na fita */
+
         .scrap-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; position: relative; }
         .header-meta-left { display: flex; flex-direction: column; gap: 2px; align-items: center; background: rgba(255, 255, 255, 0.7); border: 2px dashed var(--lilac-fofo); padding: 4px 12px; border-radius: 14px; }
         .tag-nuvem-dia { color: var(--lilac-rabisco); font-size: 0.85rem; font-weight: 800; }
@@ -154,41 +178,26 @@
         .lightbox-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.92); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .lightbox-content { max-width: 100%; max-height: 85%; object-fit: contain; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
 
-        /* ================= O MOTOR DE PDF BLINDADO ================= */
+        /* ================= O MOTOR DE PDF COMPLETO (368 PÁGINAS EM A4) ================= */
+        @media screen {
+            #print-container { display: none !important; }
+        }
+        
         @media print {
-            @page { size: A4 portrait; margin: 0; }
+            @page { size: A4 portrait; margin: 15mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            body, html { background: #fff !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+            body, html { background: #fff !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
             
-            /* Remove a caixa do celular e expande para a página inteira */
-            .phone-frame { width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; box-shadow: none !important; background: none !important; overflow: visible !important; display: block !important; }
+            #aplicativo-principal { display: none !important; }
+            #print-container { display: block !important; width: 100%; }
             
-            /* Oculta as telas inativas completamente */
-            .screen.hidden { display: none !important; visibility: hidden !important; }
-            
-            /* A tela ativa se torna uma página de impressão cheia */
-            .screen:not(.hidden) { position: relative !important; display: flex !important; height: 100vh !important; width: 100% !important; margin: 0 !important; padding: 0 !important; justify-content: center; align-items: center; }
-            
-            /* Esconde botões UI da impressão */
-            .timeline-container, .mesversario-tabs, .btn-acao-midia, .btn-microfone-fofo, .btn-deletar-audio, .marcador-fitinha-interno, .chuva-flores-container { display: none !important; }
-            #screen-album { padding: 0 !important; }
-            
-            /* Expansão máxima da Capa para preencher A4 */
-            .album-capa-fofa { width: 100% !important; height: 100vh !important; border-radius: 0 !important; border-left: 20px solid #33155e !important; box-shadow: none !important; margin: 0 !important; }
-            
-            /* Expansão máxima das Páginas Internas */
-            .album-pivot, .page-3d, .page-face { position: relative !important; transform: none !important; width: 100% !important; height: 100vh !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
-            
-            /* Preenchimento e cor do fundo da página de papel */
-            .page-face { background: linear-gradient(135deg, #ffd1df 0%, #e8dcff 100%) !important; padding: 40px !important; }
-            
-            /* Ajustes finos do conteúdo interno para esticar melhor na folha */
-            #conteudo-pagina-real, #conteudo-dia-zero, #conteudo-pagina-final { height: 100% !important; display: flex !important; flex-direction: column !important; }
-            .moldura-scrap-foto { flex-grow: 1 !important; height: auto !important; min-height: 50vh !important; }
-            .textarea-quadrado-fofo { border: none !important; background: transparent !important; resize: none !important; }
-            .input-regua-fofo { border: none !important; background: transparent !important; }
-            .titulo-magico-svg { max-height: 250px !important; }
-            .rabiscos-capa { width: 100% !important; height: 100% !important; }
+            .print-page { 
+                page-break-after: always; width: 100%; min-height: 260mm; padding: 10mm; 
+                background: linear-gradient(135deg, #ffd1df 0%, #e8dcff 100%) !important;
+                box-sizing: border-box; font-family: 'Quicksand', sans-serif;
+            }
+            .cover-page { display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 18px solid #33155e !important; }
+            .btn-seta-pagina { display: none !important; } /* Esconde as setinhas na hora de imprimir */
         }
     </style>
 </head>
@@ -226,7 +235,7 @@
         </div>
 
         <div id="screen-cover" class="screen hidden">
-            <div class="album-capa-fofa" onclick="abrirFolhaComMusicaEAnimacao()">
+            <div class="album-capa-fofa" id="capa-principal-html" onclick="abrirFolhaComMusicaEAnimacao()">
                 
                 <svg class="rabiscos-capa" viewBox="0 0 350 600">
                     <g transform="translate(40, 50) scale(0.8)">
@@ -296,7 +305,11 @@
                 </div>
 
                 <div class="page-3d" id="pagina-animada">
-                    <div class="page-face">
+                    <div class="page-face" id="area-sensor-toque">
+                        
+                        <button class="btn-seta-pagina esquerda" onclick="folhearPasso(-1)">❮</button>
+                        <button class="btn-seta-pagina direita" onclick="folhearPasso(1)">❯</button>
+
                         <div class="marcador-fitinha-interno"></div>
                         
                         <div id="conteudo-dia-zero">
@@ -480,16 +493,25 @@
             }
         }
 
+        let touchstartX = 0; let touchendX = 0;
+        document.getElementById('area-sensor-toque').addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; });
+        document.getElementById('area-sensor-toque').addEventListener('touchend', e => { touchendX = e.changedTouches[0].screenX; if (touchendX < touchstartX - 40) folhearPasso(1); if (touchendX > touchstartX + 40) folhearPasso(-1); });
+
+        let lightboxOpen = false;
+        function abrirLightboxUI() { document.getElementById('lightbox-panel-view').style.display = "flex"; lightboxOpen = true; history.pushState({ lightbox: true }, ""); }
+        function fecharLightboxAmpliada() { if (lightboxOpen) { document.getElementById('lightbox-panel-view').style.display = "none"; document.getElementById('lightbox-vid').pause(); lightboxOpen = false; history.back(); } }
+        window.addEventListener('popstate', function(e) { if (lightboxOpen) { document.getElementById('lightbox-panel-view').style.display = "none"; document.getElementById('lightbox-vid').pause(); lightboxOpen = false; } });
+
         let midiasEspeciaisMemoria = { primeiraFoto: null, pulseira: null, pezinho: null };
-        function cliqueMidiaEspecial(tipo) { if (midiasEspeciaisMemoria[tipo]) { document.getElementById('lightbox-img').src = midiasEspeciaisMemoria[tipo]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById(`input-zero-${tipo}`).click(); } }
+        function cliqueMidiaEspecial(tipo) { if (midiasEspeciaisMemoria[tipo]) { document.getElementById('lightbox-img').src = midiasEspeciaisMemoria[tipo]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; abrirLightboxUI(); } else { document.getElementById(`input-zero-${tipo}`).click(); } }
         function acionarExclusaoEspecial(tipo, event) { event.stopPropagation(); if (confirm("Remover esta recordação?")) { midiasEspeciaisMemoria[tipo] = null; document.getElementById(`render-zero-${tipo}`).style.display = "none"; document.getElementById(`lbl-zero-${tipo}`).style.display = "block"; document.getElementById(`controles-zero-${tipo}`).style.display = "none"; atualizarRegistroNoBanco(0, { [tipo]: null }); } }
         function acionarTrocaEspecial(tipo, event) { event.stopPropagation(); document.getElementById(`input-zero-${tipo}`).click(); }
         function processarMidiaEspecial(tipo, elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { const base64 = e.target.result; document.getElementById(`render-zero-${tipo}`).src = base64; document.getElementById(`render-zero-${tipo}`).style.display = "block"; document.getElementById(`lbl-zero-${tipo}`).style.display = "none"; document.getElementById(`controles-zero-${tipo}`).style.display = "flex"; midiasEspeciaisMemoria[tipo] = base64; atualizarRegistroNoBanco(0, { [tipo]: base64 }); }; l.readAsDataURL(a); }
         function gravarDadosEspeciais() { atualizarRegistroNoBanco(0, { pesoZero: document.getElementById('regua-peso-zero').value, alturaZero: document.getElementById('regua-altura-zero').value, texto: document.getElementById('anotacao-texto-dia-zero').value }); }
 
         let caminhoFotoExpandida = ""; let caminhoVideoExpandido = "";
-        function lidarToqueMidia(tipo) { if (tipo === 'foto') { if (caminhoFotoExpandida) { document.getElementById('lightbox-img').src = caminhoFotoExpandida; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById('input-escondido-foto').click(); } } else { if (caminhoVideoExpandido) { document.getElementById('lightbox-vid').src = caminhoVideoExpandido; document.getElementById('lightbox-vid').style.display = "block"; document.getElementById('lightbox-img').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById('input-escondido-video').click(); } } }
-        function fecharLightboxAmpliada() { document.getElementById('lightbox-panel-view').style.display = "none"; document.getElementById('lightbox-vid').pause(); }
+        function lidarToqueMidia(tipo) { if (tipo === 'foto') { if (caminhoFotoExpandida) { document.getElementById('lightbox-img').src = caminhoFotoExpandida; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; abrirLightboxUI(); } else { document.getElementById('input-escondido-foto').click(); } } else { if (caminhoVideoExpandido) { document.getElementById('lightbox-vid').src = caminhoVideoExpandido; document.getElementById('lightbox-vid').style.display = "block"; document.getElementById('lightbox-img').style.display = "none"; abrirLightboxUI(); } else { document.getElementById('input-escondido-video').click(); } } }
+        
         function acionarExclusãoMidia(tipo, event) { event.stopPropagation(); if (confirm(`Remover este ${tipo}?`)) { if (tipo === 'foto') { caminhoFotoExpandida = ""; document.getElementById('img-slot-foto').style.display = "none"; document.getElementById('aviso-foto-vazia').style.display = "flex"; document.getElementById('controles-foto').style.display = "none"; atualizarRegistroNoBanco(diaAtual, { foto: null }); } if (tipo === 'video') { caminhoVideoExpandido = ""; document.getElementById('video-slot-render').style.display = "none"; document.getElementById('aviso-video-vazio').style.display = "flex"; document.getElementById('controles-video').style.display = "none"; atualizarRegistroNoBanco(diaAtual, { video: null }); } } }
         function acionarTrocaMídia(tipo, event) { event.stopPropagation(); if (tipo === 'foto') document.getElementById('input-escondido-foto').click(); if (tipo === 'video') document.getElementById('input-escondido-video').click(); }
         function processarFotoInserida(elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { caminhoFotoExpandida = e.target.result; document.getElementById('img-slot-foto').src = e.target.result; document.getElementById('img-slot-foto').style.display = "block"; document.getElementById('aviso-foto-vazia').style.display = "none"; document.getElementById('controles-foto').style.display = "flex"; atualizarRegistroNoBanco(diaAtual, { foto: e.target.result }); }; l.readAsDataURL(a); }
@@ -502,7 +524,7 @@
         function pararAudiosEVideo() { ['bebe', 'mae'].forEach(cat => { if (linksDeAudioLocais[cat]) { linksDeAudioLocais[cat].pause(); linksDeAudioLocais[cat].currentTime = 0; document.getElementById(`action-mic-${cat}`).innerText = "▶"; } }); document.getElementById('video-slot-render').pause(); }
 
         let fotosMuralMemoria = {};
-        function cliqueMuralFinal(mesIndex) { if (fotosMuralMemoria[mesIndex]) { document.getElementById('lightbox-img').src = fotosMuralMemoria[mesIndex]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; document.getElementById('lightbox-panel-view').style.display = "flex"; } else { document.getElementById(`input-mural-${mesIndex}`).click(); } }
+        function cliqueMuralFinal(mesIndex) { if (fotosMuralMemoria[mesIndex]) { document.getElementById('lightbox-img').src = fotosMuralMemoria[mesIndex]; document.getElementById('lightbox-img').style.display = "block"; document.getElementById('lightbox-vid').style.display = "none"; abrirLightboxUI(); } else { document.getElementById(`input-mural-${mesIndex}`).click(); } }
         function acionarExclusaoMural(mesIndex, event) { event.stopPropagation(); if (confirm(`Remover a foto do ${mesIndex}º mês?`)) { fotosMuralMemoria[mesIndex] = null; document.getElementById(`render-mural-${mesIndex}`).style.display = "none"; document.getElementById(`lbl-mural-${mesIndex}`).style.display = "block"; document.getElementById(`controles-mural-${mesIndex}`).style.display = "none"; atualizarRegistroNoBanco(366, { [`mural_${mesIndex}`]: null }); } }
         function acionarTrocaMural(mesIndex, event) { event.stopPropagation(); document.getElementById(`input-mural-${mesIndex}`).click(); }
         function processarFotoMural(mesIndex, elementoInput) { const a = elementoInput.files[0]; if (!a) return; const l = new FileReader(); l.onload = function(e) { const base64 = e.target.result; document.getElementById(`render-mural-${mesIndex}`).src = base64; document.getElementById(`render-mural-${mesIndex}`).style.display = "block"; document.getElementById(`lbl-mural-${mesIndex}`).style.display = "none"; document.getElementById(`controles-mural-${mesIndex}`).style.display = "flex"; fotosMuralMemoria[mesIndex] = base64; atualizarRegistroNoBanco(366, { [`mural_${mesIndex}`]: base64 }); }; l.readAsDataURL(a); }
@@ -538,7 +560,101 @@
         function vincularAudioReal(cat, blob) { const url = URL.createObjectURL(blob); const obj = new Audio(url); obj.onended = () => { document.getElementById(`action-mic-${cat}`).innerText = "▶"; }; linksDeAudioLocais[cat] = obj; }
         function atualizarRegistroNoBanco(dia, payload, callback) { if (!bancoDados) return; const store = bancoDados.transaction("paginas", "readwrite").objectStore("paginas"); store.get(dia).onsuccess = (e) => { let d = e.target.result || { dia: dia }; Object.assign(d, payload); store.put(d).onsuccess = () => { if(callback) callback(); }; }; }
 
-        function gerarPDFSecreto() { window.print(); }
+        function gerarPDFSecreto() {
+            if (!bancoDados) return;
+            alert("Montando o livro completo (368 páginas). Isso leva alguns segundos, por favor, aguarde a janela de impressão abrir...");
+
+            const transaction = bancoDados.transaction("paginas", "readonly");
+            const store = transaction.objectStore("paginas");
+            const request = store.getAll();
+
+            request.onsuccess = function() {
+                const dados = request.result;
+                const mapaDados = {};
+                dados.forEach(d => mapaDados[d.dia] = d);
+
+                let printContainer = document.getElementById('print-container');
+                if(printContainer) printContainer.remove();
+
+                printContainer = document.createElement('div');
+                printContainer.id = 'print-container';
+
+                let htmlCapa = document.querySelector('.album-capa-fofa').outerHTML;
+                printContainer.innerHTML += `<div class="print-page cover-page">
+                    ${htmlCapa}
+                </div>`;
+
+                let d0 = mapaDados[0] || {};
+                let imgFoto = d0.primeiraFoto ? `<img src="${d0.primeiraFoto}" style="max-width:100%; max-height:220px; border-radius:8px;">` : `<div style="height:220px; border:2px dashed #ccc; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#999;">Sem Foto</div>`;
+                let imgPuls = d0.pulseira ? `<img src="${d0.pulseira}" style="max-width:100%; max-height:220px; border-radius:8px;">` : `<div style="height:220px; border:2px dashed #ccc; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#999;">Sem Foto</div>`;
+                let imgPez = d0.pezinho ? `<img src="${d0.pezinho}" style="max-width:100%; max-height:220px; border-radius:8px;">` : `<div style="height:220px; border:2px dashed #ccc; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#999;">Sem Foto</div>`;
+                
+                printContainer.innerHTML += `<div class="print-page">
+                    <h1 style="text-align:center; color:#4a2b82; font-size:2rem; margin-top:20px;">O Grande Dia ✨</h1>
+                    <h3 style="text-align:center; color:#856fb3; font-size:1.2rem;">27 de Maio de 2026, às 01:50</h3>
+                    <p style="text-align:center; font-weight:bold; color:#4a2b82; font-size:1.1rem; margin-bottom: 30px;">Peso: ${d0.pesoZero || '2,725'} kg &nbsp;|&nbsp; Altura: ${d0.alturaZero || '---'} cm</p>
+                    <div style="display:flex; justify-content:space-around; gap:10px;">
+                        <div style="width:33%; text-align:center; color:#4a2b82; font-weight:bold;">${imgFoto}<br><br>📸 Primeira Foto</div>
+                        <div style="width:33%; text-align:center; color:#4a2b82; font-weight:bold;">${imgPuls}<br><br>🎀 Pulseirinha</div>
+                        <div style="width:33%; text-align:center; color:#4a2b82; font-weight:bold;">${imgPez}<br><br>👣 Pezinho</div>
+                    </div>
+                    <div style="margin-top:50px; padding:20px; background:rgba(255,255,255,0.6); border-radius:12px; border:2px dashed #ffb6c1; min-height:150px; color:#31214c;">
+                        <strong>O primeiro encontro:</strong><br><br>${d0.texto || ''}
+                    </div>
+                </div>`;
+
+                for(let i=1; i<=365; i++) {
+                    let d = mapaDados[i] || {};
+                    let dataObj = new Date(2026, 4, 27);
+                    dataObj.setDate(dataObj.getDate() + (i - 1));
+                    let dataStr = dataObj.toLocaleDateString('pt-BR');
+                    
+                    let imgDia = d.foto ? `<img src="${d.foto}" style="max-width:100%; max-height:500px; border-radius:12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">` : `<div style="height:400px; border:2px dashed #ccc; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#999; font-size:1.2rem;">Sem registro fotográfico neste dia</div>`;
+
+                    printContainer.innerHTML += `<div class="print-page">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 3px dashed #d9cbff; padding-bottom:15px; margin-bottom:30px;">
+                            <div>
+                                <strong style="color:#4a2b82; font-size:1.8rem;">Dia ${i} de 365</strong><br>
+                                <span style="color:#856fb3; font-size:1.2rem;">${dataStr}</span>
+                            </div>
+                            <div style="text-align:right; color:#4a2b82; font-size:1.2rem; font-weight:bold; background:rgba(255,255,255,0.6); padding:10px; border-radius:10px;">
+                                ⚖️ ${d.peso || '---'} kg &nbsp;&nbsp; 📏 ${d.altura || '---'} cm
+                            </div>
+                        </div>
+                        <div style="text-align:center; margin-bottom:30px;">
+                            ${imgDia}
+                        </div>
+                        <div style="background:rgba(255,255,255,0.6); padding:20px; border:2px dashed #a88be6; border-radius:12px; min-height:120px; color:#31214c; font-size:1.1rem;">
+                            <strong>✨ Notas sobre a Helena:</strong><br><br>
+                            ${d.texto || 'Nenhuma anotação escrita neste dia.'}
+                        </div>
+                    </div>`;
+                }
+
+                let d366 = mapaDados[366] || {};
+                let muralHTML = '';
+                for(let m=1; m<=12; m++) {
+                    let imgMural = d366[`mural_${m}`] ? `<img src="${d366[`mural_${m}`]}" style="width:100%; height:100%; object-fit:contain;">` : `<div style="display:flex; align-items:center; justify-content:center; height:100%; color:#999; font-weight:bold;">${m}º Mês</div>`;
+                    muralHTML += `<div style="border:2px dashed #a88be6; border-radius:8px; height:200px; overflow:hidden; position:relative; padding:5px; background:rgba(255,255,255,0.6);">
+                        ${imgMural}
+                    </div>`;
+                }
+
+                printContainer.innerHTML += `<div class="print-page" style="display:flex; flex-direction:column;">
+                    <h1 style="text-align:center; color:#4a2b82; font-size:2rem; margin-bottom:30px;">Meus 12 Meses 🎈</h1>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:15px; flex-grow:1;">
+                        ${muralHTML}
+                    </div>
+                </div>`;
+
+                document.body.appendChild(printContainer);
+
+                setTimeout(() => {
+                    window.print();
+                    printContainer.remove(); 
+                }, 1500);
+            };
+        }
     </script>
 </body>
 </html>
